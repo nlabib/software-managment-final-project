@@ -1,3 +1,33 @@
+const teamMembers = [
+  {
+    name: "Mbah Mbanwei",
+    role: "Team Lead",
+    contribution: "Coordinated team cost strategy and communication.",
+  },
+  {
+    name: "William Kimbrell",
+    role: "Planning",
+    contribution: "Contributed the WBS, project schedule, and milestones.",
+  },
+  {
+    name: "Nasimul Labib",
+    role: "Features and Risk",
+    contribution: "Contributed the feature set and risk section.",
+  },
+  {
+    name: "Andrew Lusk",
+    role: "Goals and Summary",
+    contribution: "Contributed the introduction, goals, summary, and editing.",
+  },
+];
+
+const improvementAreas = [
+  "Transparency into project progress",
+  "Effort distribution",
+  "Task management",
+  "Decision making through reporting and alerts",
+];
+
 const metrics = [
   {
     objective: "Improve Tracking",
@@ -25,17 +55,17 @@ const modules = [
   {
     name: "General Information",
     description:
-      "Create and maintain project title, owner, team members, status, dates, and project risks.",
+      "Create and maintain core project records, including project title, owner, team members, status, target dates, and risks.",
   },
   {
     name: "Requirements",
     description:
-      "Capture and update functional and non-functional requirements with a traceable baseline.",
+      "Capture and update functional and non-functional requirements so every project keeps a clear baseline.",
   },
   {
     name: "Effort Tracking",
     description:
-      "Log hours by development phase and deliverable to compare planned versus actual effort.",
+      "Log hours by development phase and deliverable to compare planned and actual effort over time.",
   },
   {
     name: "Reporting",
@@ -45,22 +75,22 @@ const modules = [
   {
     name: "Schedule",
     description:
-      "Maintain schedules, milestones, and deadlines that support project planning and execution.",
+      "Create and maintain milestones, deadlines, and day-to-day scheduling information.",
   },
   {
     name: "Risk",
     description:
-      "Record, prioritize, and monitor schedule, resource, and scope risks before they escalate.",
+      "Record, prioritize, and monitor schedule, resource, and scope risks before they become project issues.",
   },
   {
     name: "Alerts",
     description:
-      "Notify project managers about schedule conflicts, missed milestones, and effort overruns.",
+      "Notify the project manager when conflicts, missed milestones, or effort overruns are detected.",
   },
   {
     name: "Export",
     description:
-      "Export project summaries and reports to PDF or CSV for review, grading, and stakeholder sharing.",
+      "Export reports and project summaries to PDF or CSV for review, communication, and submission.",
   },
 ];
 
@@ -74,40 +104,40 @@ const deliverables = [
   {
     title: "Project Quick Plan",
     description:
-      "Initial concept document covering the project idea, major steps, and early schedule and cost assessments.",
+      "The initial concept document covering the idea, development steps, and early schedule and cost assessment.",
   },
   {
     title: "Comprehensive Plan",
     description:
-      "A more detailed planning package with rigid deadlines, structured analysis, and chart-driven organization.",
+      "A more rigorous planning package with clearer deadlines, structured analysis, and documented controls.",
   },
   {
     title: "Working Project Management System",
     description:
-      "A completed product implementing requirement entry, effort tracking, reporting, testing results, and final demo materials.",
+      "A completed product with requirement entry, effort tracking, reporting, testing results, documentation, and demo support.",
   },
 ];
 
 const wbs = [
   {
-    label: "1. Planning",
-    items: "Requirements gathering, scope baseline, KPI definition, risk identification",
+    label: "Planning",
+    items: "Requirements gathering, scope baseline, KPI definition, and early risk identification.",
   },
   {
-    label: "2. Design",
-    items: "Architecture decisions, UI wireframes, prototype review, data model design",
+    label: "Design",
+    items: "Architecture, interface structure, prototype review, and data model design.",
   },
   {
-    label: "3. Development",
-    items: "Core project records, requirements module, effort logging, schedule and alert logic",
+    label: "Development",
+    items: "Core records, requirements module, hour logging, scheduling, alerts, and reporting logic.",
   },
   {
-    label: "4. Verification",
-    items: "Module testing, UAT, defect resolution, reporting validation with sample data",
+    label: "Verification",
+    items: "Module testing, user acceptance testing, defect resolution, and reporting validation.",
   },
   {
-    label: "5. Closeout",
-    items: "Documentation, final delivery, presentation, deployment, and submission",
+    label: "Closeout",
+    items: "Documentation, final delivery, presentation readiness, deployment, and submission.",
   },
 ];
 
@@ -121,22 +151,21 @@ const costRows = [
 ];
 
 const facilityStrategies = [
-  "Use existing university or company hardware before purchasing anything new.",
-  "Favor student licenses and open-source tools such as GitHub and IntelliJ Community.",
-  "Reduce office overhead by relying on remote collaboration tools like Zoom, Teams, and Slack.",
+  "Use existing university or company hardware before buying anything new.",
+  "Lean on student licenses and open-source tools such as GitHub and IntelliJ Community.",
+  "Reduce space overhead by relying on remote collaboration tools like Zoom, Teams, and Slack.",
 ];
 
 const managementStrategies = [
   "Keep training targeted and low-cost through online or self-paced materials.",
-  "Replace routine travel with virtual meetings and reserve in-person meetings for critical needs.",
-  "Use agile iterations and tracking tools to detect issues early and reduce rework.",
+  "Replace routine travel with virtual meetings and reserve in-person sessions for critical events.",
+  "Use agile iterations and tracking tools to surface delays early and limit rework.",
 ];
 
 const peopleStrategies = [
-  "Assign work by skill level so complex design and coding work lands with the strongest fit.",
-  "Reduce rework through early testing and code reviews during implementation, not after it.",
-  "Break work into smaller milestones with clear deadlines to limit overtime and schedule drift.",
-  "Focus efficiency improvements on coding and testing because they represent the largest labor cost.",
+  "Assign tasks by skill fit so complex design and coding work land with the strongest contributors.",
+  "Reduce rework through early testing and code review during implementation rather than after it.",
+  "Break work into smaller milestones with firm deadlines to reduce drift and overtime.",
 ];
 
 const schedule = [
@@ -185,7 +214,7 @@ const schedule = [
 ];
 
 const milestones = [
-  "SRS agreed on by stakeholders",
+  "SRS agreed on by all stakeholders",
   "Prototype design complete",
   "UAT complete",
   "Final delivery",
@@ -252,7 +281,17 @@ const assumptions = [
   "All team members have access to the selected development tools and communication platforms.",
   "The team can meet virtually or in person at least once per week.",
   "The minimum required assignment features remain the baseline grading scope.",
-  "Instructor deadlines stay as published: February 22, 2026, March 22, 2026, and May 3, 2026.",
+  "Instructor deadlines remain February 22, 2026, March 22, 2026, and May 3, 2026.",
+];
+
+const chapterLinks = [
+  { href: "#overview", label: "Overview" },
+  { href: "#scope", label: "Scope" },
+  { href: "#delivery", label: "Delivery" },
+  { href: "#cost", label: "Cost" },
+  { href: "#schedule", label: "Schedule" },
+  { href: "#communication", label: "Communication" },
+  { href: "#risks", label: "Risks" },
 ];
 
 const formatCurrency = (value) =>
@@ -264,10 +303,36 @@ const formatCurrency = (value) =>
 
 const totalHours = costRows.reduce((sum, row) => sum + row.hours, 0);
 const totalCost = costRows.reduce((sum, row) => sum + row.cost, 0);
+const highestCostRow = costRows.reduce((largest, row) =>
+  row.cost > largest.cost ? row : largest,
+);
 
-function SectionHeading({ eyebrow, title, copy }) {
+const heroSignals = [
+  {
+    label: "Planned Hours",
+    value: `${totalHours}`,
+    note: "Tracked across six delivery categories",
+  },
+  {
+    label: "Budget",
+    value: formatCurrency(totalCost),
+    note: "Labor is the primary cost driver",
+  },
+  {
+    label: "Largest Cost Area",
+    value: highestCostRow.task,
+    note: formatCurrency(highestCostRow.cost),
+  },
+  {
+    label: "Final Delivery",
+    value: "Week 11",
+    note: "After documentation is complete",
+  },
+];
+
+function SectionHeading({ eyebrow, title, copy, tone = "default" }) {
   return (
-    <div className="section-heading">
+    <div className={`section-heading section-heading-${tone}`}>
       <p className="eyebrow">{eyebrow}</p>
       <h2>{title}</h2>
       {copy ? <p className="section-copy">{copy}</p> : null}
@@ -277,354 +342,415 @@ function SectionHeading({ eyebrow, title, copy }) {
 
 function App() {
   return (
-    <div className="page-shell">
-      <header className="hero">
-        <nav className="topbar">
-          <span className="brand">Project Management System</span>
-          <div className="nav-links">
-            <a href="#scope">Scope</a>
-            <a href="#cost">Cost</a>
-            <a href="#schedule">Schedule</a>
-            <a href="#risks">Risks</a>
-          </div>
-        </nav>
+    <div className="site-frame">
+      <div className="page-shell">
+        <header className="hero">
+          <nav className="topbar">
+            <span className="brand-mark">PMS / Group 4</span>
+            <div className="topbar-links">
+              <a href="#overview">Overview</a>
+              <a href="#cost">Cost</a>
+              <a href="#schedule">Schedule</a>
+              <a href="#risks">Risks</a>
+            </div>
+          </nav>
 
-        <div className="hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow">Comprehensive Plan</p>
-            <h1>Group 4 built a semester-ready project plan for a software-focused management platform.</h1>
-            <p className="lead">
-              The system tracks requirements, people, effort, schedules, risks,
-              and reporting so project managers can see progress clearly and act
-              before issues become expensive.
-            </p>
+          <div className="hero-layout">
+            <div className="hero-main">
+              <p className="eyebrow">Comprehensive Plan</p>
+              <h1>Project Management System</h1>
+              <p className="hero-subtitle">
+                A semester-ready management platform concept that keeps
+                requirements, effort, schedules, reporting, and risks visible
+                from start to final delivery.
+              </p>
 
-            <div className="hero-meta">
-              <div>
-                <span className="meta-label">Date</span>
-                <strong>March 22, 2026</strong>
+              <div className="hero-abstract">
+                <p>
+                  The system is designed for project managers who need a clear,
+                  simple interface that walks users through project work,
+                  surfaces conflicts early, and supports reporting-based
+                  decisions without a heavy training burden.
+                </p>
               </div>
-              <div>
-                <span className="meta-label">Team</span>
-                <strong>Group 4</strong>
+
+              <div className="signal-grid">
+                {heroSignals.map((signal) => (
+                  <article className="signal-card" key={signal.label}>
+                    <span>{signal.label}</span>
+                    <strong>{signal.value}</strong>
+                    <p>{signal.note}</p>
+                  </article>
+                ))}
               </div>
             </div>
-          </div>
 
-          <aside className="hero-panel">
-            <p className="panel-kicker">Team Contributions</p>
-            <ul className="contributors">
-              <li>
-                <strong>Mbah Mbanwei</strong>
-                <span>Coordinated team cost strategy and communication.</span>
-              </li>
-              <li>
-                <strong>William Kimbrell</strong>
-                <span>Contributed the WBS, schedule, and milestones.</span>
-              </li>
-              <li>
-                <strong>Nasimul Labib</strong>
-                <span>Contributed the feature set and risk section.</span>
-              </li>
-              <li>
-                <strong>Andrew Lusk</strong>
-                <span>Contributed the introduction, goals, summary, and editing.</span>
-              </li>
-            </ul>
+            <aside className="hero-side">
+              <div className="side-panel">
+                <p className="panel-label">Plan Snapshot</p>
+                <ul className="snapshot-list">
+                  <li>
+                    <span>Date</span>
+                    <strong>March 22, 2026</strong>
+                  </li>
+                  <li>
+                    <span>Course</span>
+                    <strong>Software Project Management</strong>
+                  </li>
+                  <li>
+                    <span>Target</span>
+                    <strong>Web-based project management system</strong>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="side-panel">
+                <p className="panel-label">Contributors</p>
+                <ul className="team-list">
+                  {teamMembers.map((member) => (
+                    <li key={member.name}>
+                      <div>
+                        <strong>{member.name}</strong>
+                        <span>{member.role}</span>
+                      </div>
+                      <p>{member.contribution}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </header>
+
+        <main className="main-layout">
+          <aside className="chapter-rail">
+            <p>Contents</p>
+            <nav>
+              {chapterLinks.map((link) => (
+                <a href={link.href} key={link.href}>
+                  {link.label}
+                </a>
+              ))}
+            </nav>
           </aside>
-        </div>
-      </header>
 
-      <main>
-        <section className="section intro-section">
-          <SectionHeading
-            eyebrow="Introduction"
-            title="Purpose and product direction"
-            copy="This project focuses on a clean, intuitive interface for project managers and basic users. It guides the user through each step, surfaces conflicts or errors, and improves visibility into progress, effort distribution, task management, and reporting-driven decisions."
-          />
+          <div className="content-stack">
+            <section className="section" id="overview">
+              <SectionHeading
+                eyebrow="Project Goals"
+                title="Built to improve project visibility, control, and execution"
+                copy="This system improves how a team tracks work, distributes effort, manages tasks, and responds to problems using structured reporting and alerts."
+              />
 
-          <div className="stats-grid">
-            {metrics.map((item) => (
-              <article className="metric-card" key={item.objective}>
-                <p>{item.objective}</p>
-                <h3>{item.target}</h3>
-                <span>{item.metric}</span>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section" id="scope">
-          <SectionHeading
-            eyebrow="System Functionalities"
-            title="In-scope product modules"
-            copy="The semester delivery centers on a practical management system with core records, planning, tracking, alerting, and export support."
-          />
-
-          <div className="module-grid">
-            {modules.map((module) => (
-              <article className="module-card" key={module.name}>
-                <h3>{module.name}</h3>
-                <p>{module.description}</p>
-              </article>
-            ))}
-          </div>
-
-          <div className="out-of-scope">
-            <h3>Out of Scope</h3>
-            <ul>
-              {outOfScope.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className="section">
-          <SectionHeading
-            eyebrow="Deliverables"
-            title="Planned outputs across the semester"
-            copy="The plan moves from framing the concept to locking the plan and then delivering a working product."
-          />
-
-          <div className="deliverables">
-            {deliverables.map((item, index) => (
-              <article className="deliverable-card" key={item.title}>
-                <span className="deliverable-index">0{index + 1}</span>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section">
-          <SectionHeading
-            eyebrow="Work Breakdown Structure"
-            title="How the work is divided"
-            copy="The WBS below organizes the plan into five execution layers that map cleanly to the schedule and cost model."
-          />
-
-          <div className="wbs-grid">
-            {wbs.map((item) => (
-              <article className="wbs-card" key={item.label}>
-                <h3>{item.label}</h3>
-                <p>{item.items}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section" id="cost">
-          <SectionHeading
-            eyebrow="Cost Assessment"
-            title="180 planned hours across a $19,440 budget"
-            copy="Coding and testing dominate the budget, so cost control is driven primarily by staffing decisions, early validation, and reduced rework."
-          />
-
-          <div className="table-card">
-            <table>
-              <thead>
-                <tr>
-                  <th>Task</th>
-                  <th>Hours</th>
-                  <th>Cost</th>
-                </tr>
-              </thead>
-              <tbody>
-                {costRows.map((row) => (
-                  <tr key={row.task}>
-                    <td>{row.task}</td>
-                    <td>{row.hours}</td>
-                    <td>{formatCurrency(row.cost)}</td>
-                  </tr>
-                ))}
-                <tr className="table-total">
-                  <td>Total</td>
-                  <td>{totalHours}</td>
-                  <td>{formatCurrency(totalCost)}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div className="cost-bars">
-            {costRows.map((row) => {
-              const width = (row.cost / totalCost) * 100;
-
-              return (
-                <div className="cost-bar-row" key={row.task}>
-                  <div className="cost-bar-labels">
-                    <span>{row.task}</span>
-                    <strong>{formatCurrency(row.cost)}</strong>
-                  </div>
-                  <div className="cost-bar-track">
-                    <div className="cost-bar-fill" style={{ width: `${width}%` }} />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <section className="section strategy-section">
-          <SectionHeading
-            eyebrow="Cost Control Strategy"
-            title="Three levers for keeping the budget on track"
-            copy="The plan reduces fixed costs, tightens management overhead, and protects the largest cost area: people."
-          />
-
-          <div className="strategy-grid">
-            <article className="strategy-card">
-              <h3>Facilities Costs</h3>
-              <ul>
-                {facilityStrategies.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
-
-            <article className="strategy-card">
-              <h3>Project Management Costs</h3>
-              <ul>
-                {managementStrategies.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
-
-            <article className="strategy-card">
-              <h3>People Costs</h3>
-              <ul>
-                {peopleStrategies.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
-          </div>
-        </section>
-
-        <section className="section" id="schedule">
-          <SectionHeading
-            eyebrow="Development Process"
-            title="A phased 11-week delivery schedule"
-            copy="The schedule moves from requirements to final delivery with testing and documentation positioned late enough for meaningful validation but early enough to leave a correction buffer."
-          />
-
-          <div className="table-card">
-            <table>
-              <thead>
-                <tr>
-                  <th>Phase</th>
-                  <th>Task</th>
-                  <th>Duration</th>
-                  <th>Dependencies</th>
-                </tr>
-              </thead>
-              <tbody>
-                {schedule.map((row) => (
-                  <tr key={row.phase}>
-                    <td>{row.phase}</td>
-                    <td>{row.task}</td>
-                    <td>{row.duration}</td>
-                    <td>{row.dependencies}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="timeline">
-            {schedule.map((item) => (
-              <article className="timeline-step" key={item.phase}>
-                <span>{item.duration}</span>
-                <h3>{item.phase}</h3>
-                <p>{item.task}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section milestone-section">
-          <SectionHeading
-            eyebrow="Milestones"
-            title="Decision points that define progress"
-            copy="These four checkpoints make the plan easy to monitor without overwhelming the team with reporting overhead."
-          />
-
-          <div className="milestone-list">
-            {milestones.map((milestone, index) => (
-              <article className="milestone-card" key={milestone}>
-                <span>{index + 1}</span>
-                <p>{milestone}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section">
-          <SectionHeading
-            eyebrow="Communication Plan"
-            title="Simple, frequent coordination"
-            copy="The team uses lightweight messaging for quick updates, daily collaboration during active work, and a standing weekly meeting rhythm."
-          />
-
-          <div className="communication-grid">
-            {communication.map((item) => (
-              <article className="communication-card" key={item.tool}>
-                <h3>{item.tool}</h3>
-                <p>{item.purpose}</p>
-                <strong>{item.frequency}</strong>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section" id="risks">
-          <SectionHeading
-            eyebrow="Risk Assessment"
-            title="Top risks, assumptions, and operating constraints"
-            copy="The major risks are team execution, technical friction, underestimation of effort, and late-stage quality problems."
-          />
-
-          <div className="risk-grid">
-            {risks.map((risk) => (
-              <article className="risk-card" key={risk.id}>
-                <div className="risk-topline">
-                  <span>{risk.id}</span>
+              <div className="overview-grid">
+                <article className="purpose-panel">
+                  <h3>What the platform is meant to do</h3>
                   <p>
-                    {risk.likelihood} likelihood / {risk.impact} impact
+                    The product combines project records, requirement management,
+                    schedule visibility, effort logging, and risk monitoring into
+                    one operational view for software projects.
                   </p>
+                  <ul className="purpose-list">
+                    {improvementAreas.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </article>
+
+                <article className="kpi-panel">
+                  <div className="kpi-header">
+                    <p className="panel-label">Performance Targets</p>
+                    <span>Semester KPI board</span>
+                  </div>
+                  <div className="kpi-rows">
+                    {metrics.map((item) => (
+                      <div className="kpi-row" key={item.objective}>
+                        <div>
+                          <strong>{item.objective}</strong>
+                          <p>{item.metric}</p>
+                        </div>
+                        <span>{item.target}</span>
+                      </div>
+                    ))}
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section className="section" id="scope">
+              <div className="section-banner">
+                <SectionHeading
+                  eyebrow="System Functionalities"
+                  title="The in-scope product is focused, practical, and grading-ready"
+                  copy="The core delivery is a web-based planning and tracking system that prioritizes clarity, traceability, and reporting over integrations or speculative features."
+                />
+
+                <aside className="scope-note">
+                  <p className="panel-label">Out of Scope</p>
+                  <ul>
+                    {outOfScope.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </aside>
+              </div>
+
+              <div className="module-grid">
+                {modules.map((module, index) => (
+                  <article className="module-tile" key={module.name}>
+                    <span className="tile-number">0{index + 1}</span>
+                    <h3>{module.name}</h3>
+                    <p>{module.description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="section" id="delivery">
+              <SectionHeading
+                eyebrow="Deliverables and WBS"
+                title="The plan moves from concept to working system"
+                copy="Three major deliverables are supported by a five-part work breakdown structure that maps directly into the semester schedule."
+              />
+
+              <div className="delivery-grid">
+                <div className="deliverable-stack">
+                  {deliverables.map((item, index) => (
+                    <article className="deliverable-row" key={item.title}>
+                      <span>0{index + 1}</span>
+                      <div>
+                        <h3>{item.title}</h3>
+                        <p>{item.description}</p>
+                      </div>
+                    </article>
+                  ))}
                 </div>
-                <h3>{risk.description}</h3>
-                <p>{risk.mitigation}</p>
-              </article>
-            ))}
-          </div>
 
-          <div className="assumptions-card">
-            <h3>Assumptions</h3>
-            <ul>
-              {assumptions.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
+                <article className="wbs-panel">
+                  <p className="panel-label">Work Breakdown Structure</p>
+                  <div className="wbs-list">
+                    {wbs.map((item, index) => (
+                      <div className="wbs-item" key={item.label}>
+                        <span>{index + 1}</span>
+                        <div>
+                          <h3>{item.label}</h3>
+                          <p>{item.items}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </article>
+              </div>
+            </section>
 
-        <section className="section closing-section">
-          <SectionHeading
-            eyebrow="Summary"
-            title="A plan built for visibility, accountability, and delivery"
-            copy="This comprehensive plan connects goals, features, costs, milestones, communication, and risk controls into one project view. It is designed to keep the team aligned and produce a working Project Management System by the final deadline."
-          />
+            <section className="section" id="cost">
+              <SectionHeading
+                eyebrow="Cost Assessment"
+                title="Labor-driven budgeting with clear pressure points"
+                copy="The total plan assumes 180 hours and a budget of $19,440, with coding and testing driving the largest share of cost."
+              />
 
-          <div className="reference-card">
-            <span>Reference</span>
-            <p>Tsui, Frank. <em>Managing Systems and IT Projects.</em> Jones & Bartlett Learning, 2010.</p>
+              <div className="cost-overview">
+                <article className="cost-feature">
+                  <p className="panel-label">Budget Focus</p>
+                  <h3>{formatCurrency(totalCost)}</h3>
+                  <p>
+                    Planned across {totalHours} total hours, with{" "}
+                    {highestCostRow.task.toLowerCase()} as the largest single cost
+                    area.
+                  </p>
+                </article>
+
+                <article className="cost-table-panel">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Task</th>
+                        <th>Hours</th>
+                        <th>Cost</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {costRows.map((row) => (
+                        <tr key={row.task}>
+                          <td>{row.task}</td>
+                          <td>{row.hours}</td>
+                          <td>{formatCurrency(row.cost)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </article>
+              </div>
+
+              <div className="bars-panel">
+                {costRows.map((row) => {
+                  const width = (row.cost / totalCost) * 100;
+
+                  return (
+                    <div className="bar-row" key={row.task}>
+                      <div className="bar-labels">
+                        <span>{row.task}</span>
+                        <strong>{formatCurrency(row.cost)}</strong>
+                      </div>
+                      <div className="bar-track">
+                        <div className="bar-fill" style={{ width: `${width}%` }} />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="strategy-grid">
+                <article className="strategy-panel">
+                  <p className="panel-label">Facilities Costs</p>
+                  <ul>
+                    {facilityStrategies.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </article>
+
+                <article className="strategy-panel">
+                  <p className="panel-label">Management Costs</p>
+                  <ul>
+                    {managementStrategies.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </article>
+
+                <article className="strategy-panel">
+                  <p className="panel-label">People Costs</p>
+                  <ul>
+                    {peopleStrategies.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </article>
+              </div>
+            </section>
+
+            <section className="section" id="schedule">
+              <SectionHeading
+                eyebrow="Development Process"
+                title="An 11-week schedule with visible dependencies"
+                copy="The delivery plan moves linearly from requirements to final submission, with testing and documentation positioned to leave room for correction before the deadline."
+              />
+
+              <div className="schedule-grid">
+                <div className="schedule-line">
+                  {schedule.map((item, index) => (
+                    <article className="schedule-step" key={item.phase}>
+                      <span className="schedule-index">0{index + 1}</span>
+                      <div className="schedule-copy">
+                        <p className="schedule-duration">{item.duration}</p>
+                        <h3>{item.phase}</h3>
+                        <p>{item.task}</p>
+                        <small>Depends on: {item.dependencies}</small>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+
+                <div className="milestone-panel">
+                  <div className="milestone-block">
+                    <p className="panel-label">Key Milestones</p>
+                    <ul className="milestone-list">
+                      {milestones.map((milestone) => (
+                        <li key={milestone}>{milestone}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="milestone-block">
+                    <p className="panel-label">Published Deadlines</p>
+                    <ul className="deadline-list">
+                      <li>02/22/2026</li>
+                      <li>03/22/2026</li>
+                      <li>05/03/2026</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section className="section" id="communication">
+              <SectionHeading
+                eyebrow="Communication Plan"
+                title="A light process for staying coordinated"
+                copy="Quick updates happen in chat, active collaboration happens daily during build phases, and a weekly meeting rhythm keeps the whole project aligned."
+              />
+
+              <div className="communication-grid">
+                {communication.map((item) => (
+                  <article className="communication-panel" key={item.tool}>
+                    <h3>{item.tool}</h3>
+                    <p>{item.purpose}</p>
+                    <strong>{item.frequency}</strong>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="section risk-section" id="risks">
+              <div className="risk-shell">
+                <SectionHeading
+                  eyebrow="Risk Assessment"
+                  title="The largest threats are effort, coordination, and late-stage quality"
+                  copy="The plan addresses the four highest risks with early ownership, environment setup, frequent integration, and protected testing time."
+                  tone="light"
+                />
+
+                <div className="risk-grid">
+                  {risks.map((risk) => (
+                    <article className="risk-panel" key={risk.id}>
+                      <div className="risk-meta">
+                        <span>{risk.id}</span>
+                        <p>
+                          {risk.likelihood} likelihood / {risk.impact} impact
+                        </p>
+                      </div>
+                      <h3>{risk.description}</h3>
+                      <p>{risk.mitigation}</p>
+                    </article>
+                  ))}
+                </div>
+
+                <article className="assumptions-panel">
+                  <p className="panel-label">Assumptions</p>
+                  <ul>
+                    {assumptions.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </article>
+              </div>
+            </section>
           </div>
-        </section>
-      </main>
+        </main>
+
+        <footer className="closing-panel">
+          <div>
+            <p className="panel-label">Summary</p>
+            <h2>
+              A project plan built for accountability, visibility, and practical
+              delivery.
+            </h2>
+          </div>
+          <div className="closing-copy">
+            <p>
+              This comprehensive plan connects goals, scope, schedule, budget,
+              communication, and risk control into one project narrative for the
+              final semester delivery.
+            </p>
+            <p>
+              Reference: Tsui, Frank. <em>Managing Systems and IT Projects.</em>{" "}
+              Jones & Bartlett Learning, 2010.
+            </p>
+          </div>
+        </footer>
+      </div>
     </div>
   );
 }
